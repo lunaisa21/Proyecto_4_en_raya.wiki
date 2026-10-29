@@ -4,7 +4,7 @@ Aplicación interactiva desarrollada en Java que implementa la lógica clásica 
 
 ## Componentes técnicos
 
-Lenguaje: JDK 21 | Gestor de dependencias: Maven 3.2 | Desarrollado por: Luna Isabella Martinez Marthos
+Lenguaje: JDK 21 | Gestor de dependencias: Maven 3.2 | Desarrollado por: Luna Isabella Martinez Marthos y Daniel Alfonso Mateus Neva
 
 Asesorado por: Vinni
 
