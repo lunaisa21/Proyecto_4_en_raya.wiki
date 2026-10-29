@@ -3,4 +3,4 @@
 
 [Diseño conceptual](Diseñoconceptual)
 
-[](Diseñoconceptual)
+[Diseño detallado ](Diseñodetallado)
