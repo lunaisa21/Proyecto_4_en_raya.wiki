@@ -1,320 +1,169 @@
-Clase: JuegoConecta4 
 
-Atributos 
+# Diagrama de clases UML — Juego Conecta 4
+
+```mermaid
+classDiagram
+direction TB
+
+class JuegoConecta4 {
+    -Partida partidaActual
+    -ContadorVictorias contador
+    -InterfazJuego interfaz
+    +iniciarNuevaPartida()
+    +procesarJugada(columna)
+    +ejecutarTurnoIA()
+    +finalizarPartida(resultado)
+    +salir()
+    +volverAlMenu()
+}
+
+class Participante {
+    <<abstract>>
+    #ColorFicha color
+    +asignarColor(color)
+    +obtenerColor()
+    +realizarJugada(tablero)
+}
+
+class JugadorHumano {
+    -int columnaSeleccionada
+    +seleccionarColumna(columna)
+    +realizarJugada(tablero)
+    +obtenerColumnaSeleccionada()
+}
+
+class InteligenciaArtificial {
+    -ValidadorJuego validador
+    +realizarJugada(tablero)
+    +calcularMovimiento(tablero)
+    +buscarMovimientoGanador(tablero)
+    +buscarMovimientoBloqueo(tablero)
+    +elegirColumnaValida(tablero)
+}
+
+class Partida {
+    -EstadoPartida estado
+    -Participante turnoActual
+    -JugadorHumano jugador
+    -InteligenciaArtificial ia
+    -Tablero tablero
+    -ValidadorJuego validador
+    -ResultadoPartida resultado
+    +iniciar()
+    +asignarColoresAleatorios()
+    +sortearTurnoInicial()
+    +ejecutarJugada(columna)
+    +cambiarTurno()
+    +esTurnoHumano()
+    +esTurnoIA()
+    +terminar(resultado)
+    +obtenerEstado()
+}
+
+class Tablero {
+    +FILAS: int = 6
+    +COLUMNAS: int = 7
+    -Ficha[][] casillas
+    +inicializar()
+    +columnaLlena(columna)
+    +hayEspacio()
+    +colocarFicha(columna, ficha)
+    +obtenerFicha(fila, columna)
+    +obtenerSiguienteFilaLibre(columna)
+    +obtenerColumnasDisponibles()
+    +estaLleno()
+    +limpiar()
+}
+
+class Ficha {
+    -ColorFicha color
+    +obtenerColor()
+}
+
+class ValidadorJuego {
+    +hayCuatroConsecutivas(tablero, color)
+    +verificarHorizontal(tablero, color)
+    +verificarVertical(tablero, color)
+    +verificarDiagonalAscendente(tablero, color)
+    +verificarDiagonalDescendente(tablero, color)
+    +hayEmpate(tablero)
+    +obtenerResultado(tablero, colorUltimaFicha)
+}
+
+class ContadorVictorias {
+    -int victoriasJugador
+    -int victoriasIA
+    -int empates
+    +registrarVictoriaJugador()
+    +registrarVictoriaIA()
+    +registrarEmpate()
+    +registrarResultado(resultado)
+    +obtenerVictoriasJugador()
+    +obtenerVictoriasIA()
+    +obtenerEmpates()
+    +reiniciarContador()
+}
+
+class InterfazJuego {
+    -String mensajeActual
+    -boolean visible
+    +mostrarTablero(tablero)
+    +mostrarContador(contador)
+    +mostrarMensajeError(mensaje)
+    +mostrarResultado(resultado)
+    +habilitarSeleccionColumnas(habilitar)
+    +mostrarBotonSalir()
+    +mostrarMenuPrincipal()
+    +solicitarColumna()
+}
+
+class ColorFicha {
+    <<enumeration>>
+    ROJO
+    AZUL
+}
+
+class EstadoPartida {
+    <<enumeration>>
+    NO_INICIADA
+    EN_CURSO
+    FINALIZADA
+}
+
+class ResultadoPartida {
+    <<enumeration>>
+    VICTORIA_JUGADOR
+    VICTORIA_IA
+    EMPATE
+    SIN_RESULTADO
+}
+
+%% Herencia
+Participante <|-- JugadorHumano
+Participante <|-- InteligenciaArtificial
+
+%% Composición
+JuegoConecta4 *-- Partida : partidaActual
+JuegoConecta4 *-- ContadorVictorias : contador
+JuegoConecta4 *-- InterfazJuego : interfaz
+Partida *-- Tablero : tablero
+Partida *-- ValidadorJuego : validador
+
+%% Agregación
+Tablero o-- "0..42" Ficha : casillas
+
+%% Asociaciones
+Partida --> JugadorHumano : jugador
+Partida --> InteligenciaArtificial : ia
+Partida --> Participante : turnoActual
+InteligenciaArtificial --> ValidadorJuego : validador
+
+%% Uso de enumeraciones
+Participante --> ColorFicha : color
+Ficha --> ColorFicha : color
+Partida --> EstadoPartida : estado
+Partida --> ResultadoPartida : resultado
+ContadorVictorias ..> ResultadoPartida : registra
+ValidadorJuego ..> ResultadoPartida : determina
+```
 
-partidaActual : Partida 
-
-contador : ContadorVictorias 
-
-interfaz : InterfazJuego 
-
-Métodos 
-
-iniciarNuevaPartida() 
-
-procesarJugada(columna) 
-
-ejecutarTurnoIA() 
-
-finalizarPartida(resultado) 
-
-salir() 
-
-volverAlMenu() 
-
- 
- 
-
-Clase Abstracta: Participante 
-
-Atributos 
-
-color : ColorFicha 
-
-Métodos 
-
-asignarColor(color) 
-
-obtenerColor() 
-
-realizarJugada(tablero) 
-
- 
- 
-
-Clase: JugadorHumano 
-
-Hereda de 
-
-Participante 
-
-Atributos 
-
-columnaSeleccionada : int 
-
-Métodos 
-
-seleccionarColumna(columna) 
-
-realizarJugada(tablero) 
-
-obtenerColumnaSeleccionada() 
-
- 
- 
-
-Clase: InteligenciaArtificial 
-
-Hereda de 
-
-Participante 
-
-Atributos 
-
-validador : ValidadorJuego 
-
-Métodos 
-
-realizarJugada(tablero) 
-
-calcularMovimiento(tablero) 
-
-buscarMovimientoGanador(tablero) 
-
-buscarMovimientoBloqueo(tablero) 
-
-elegirColumnaValida(tablero) 
-
- 
- 
-
-Clase: Partida 
-
-Atributos 
-
-estado : EstadoPartida 
-
-turnoActual : Participante 
-
-jugador : JugadorHumano 
-
-ia : InteligenciaArtificial 
-
-tablero : Tablero 
-
-validador : ValidadorJuego 
-
-resultado : ResultadoPartida 
-
-Métodos 
-
-iniciar() 
-
-asignarColoresAleatorios() 
-
-sortearTurnoInicial() 
-
-ejecutarJugada(columna) 
-
-cambiarTurno() 
-
-esTurnoHumano() 
-
-esTurnoIA() 
-
-terminar(resultado) 
-
-obtenerEstado() 
-
- 
- 
-
-Clase: Tablero 
-
-Atributos 
-
-FILAS : 6 
-
-COLUMNAS : 7 
-
-casillas : Ficha[6][7] 
-
-Métodos 
-
-inicializar() 
-
-columnaLlena(columna) 
-
-hayEspacio() 
-
-colocarFicha(columna, ficha) 
-
-obtenerFicha(fila, columna) 
-
-obtenerSiguienteFilaLibre(columna) 
-
-obtenerColumnasDisponibles() 
-
-estaLleno() 
-
-limpiar() 
-
- 
- 
-
-Clase: Ficha 
-
-Atributos 
-
-color : ColorFicha 
-
-Métodos 
-
-obtenerColor() 
-
- 
- 
-
-Clase: ValidadorJuego 
-
-Métodos 
-
-hayCuatroConsecutivas(tablero, color) 
-
-verificarHorizontal(tablero, color) 
-
-verificarVertical(tablero, color) 
-
-verificarDiagonalAscendente(tablero, color) 
-
-verificarDiagonalDescendente(tablero, color) 
-
-hayEmpate(tablero) 
-
-obtenerResultado(tablero, colorUltimaFicha) 
-
- 
- 
-
-Clase: ContadorVictorias 
-
-Atributos 
-
-victoriasJugador : int 
-
-victoriasIA : int 
-
-empates : int 
-
-Métodos 
-
-registrarVictoriaJugador() 
-
-registrarVictoriaIA() 
-
-registrarEmpate() 
-
-registrarResultado(resultado) 
-
-obtenerVictoriasJugador() 
-
-obtenerVictoriasIA() 
-
-obtenerEmpates() 
-
-reiniciarContador() 
-
- 
- 
-
-Clase: InterfazJuego 
-
-Atributos 
-
-mensajeActual : String 
-
-visible : boolean 
-
-Métodos 
-
-mostrarTablero(tablero) 
-
-mostrarContador(contador) 
-
-mostrarMensajeError(mensaje) 
-
-mostrarResultado(resultado) 
-
-habilitarSeleccionColumnas(habilitar) 
-
-mostrarBotonSalir() 
-
-mostrarMenuPrincipal() 
-
-solicitarColumna() 
-
- 
- 
-
-Enumeración: ColorFicha 
-
-ROJO 
-
-AZUL 
-
- 
-
-Enumeración: EstadoPartida 
-
-NO_INICIADA 
-
-EN_CURSO 
-
-FINALIZADA 
-
- 
-
-Enumeración: ResultadoPartida 
-
-VICTORIA_JUGADOR 
-
-VICTORIA_IA 
-
-EMPATE 
-
-SIN_RESULTADO 
-
- 
- 
-
-Relaciones 
-
-Herencia 
-
-JugadorHumano hereda de Participante. 
-
-InteligenciaArtificial hereda de Participante. 
-
-Composición 
-
-JuegoConecta4 contiene una Partida. 
-
-JuegoConecta4 contiene un ContadorVictorias. 
-
-JuegoConecta4 contiene una InterfazJuego. 
-
-Partida contiene un Tablero. 
-
-Partida contiene un ValidadorJuego. 
-
-Agregación 
-
-Tablero contiene de 0 a 42 Fichas. 
-
-Asociación 
-
-Partida se relaciona con JugadorHumano. 
-
-Partida se relaciona con InteligenciaArtificial. 
-
-Partida mantiene una referencia a Participante como turnoActual. [Este formato Markdown suele ser el que piden cuando solicitan el UML "en código" o "documentado en Markdown". 
