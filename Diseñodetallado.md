@@ -1,10 +1,3 @@
-# 4 en línea: diagrama de clases
-
-Organización en tres paquetes:
-
-- `datos`: atributos de jugadores, fichas, tablero y marcador.
-- `operaciones`: métodos con la lógica del juego.
-- `interface`: interacción con el usuario.
 
 ## Diagrama
 
