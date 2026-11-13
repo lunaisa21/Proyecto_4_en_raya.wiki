@@ -9,7 +9,6 @@ classDiagram
         class Jugador {
             -nombre: String
             -color: ColorFicha
-            -victorias: int
             -esIA: boolean
         }
         class Partida {
@@ -18,12 +17,10 @@ classDiagram
             -ia: Jugador
             -turnoActual: Jugador
             -terminada: boolean
-            -marcador: Marcador
         }
         class Marcador {
-            -nombreJugador: String
-            -victoriasJugador: int
-            -victoriasIA: int
+            -victorias: int
+            -derrotas: int
             -empates: int
         }
         class Tablero {
