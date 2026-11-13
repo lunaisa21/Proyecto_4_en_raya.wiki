@@ -108,7 +108,8 @@ classDiagram
             +resaltarColumna(c: int) void
         }
         class PanelMarcador {
-            -marcador: Marcador
+            -marcadorJugador: Marcador
+            -marcadorIA: Marcador
             +actualizarMarcador() void
         }
     }
@@ -116,7 +117,7 @@ classDiagram
     %% Relaciones en datos
     Partida o-- Jugador : agrupa
     Partida *-- Tablero
-    Partida *-- Marcador
+    Jugador *-- Marcador : posee
     Tablero *-- Ficha
     Jugador --> ColorFicha
     Ficha --> ColorFicha
