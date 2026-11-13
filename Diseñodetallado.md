@@ -21,6 +21,7 @@ classDiagram
             -marcador: Marcador
         }
         class Marcador {
+            -nombreJugador: String
             -victoriasJugador: int
             -victoriasIA: int
             -empates: int
@@ -63,6 +64,34 @@ classDiagram
             +buscarBloqueo() int
             +ejecutarJugada() void
         }
+        class GenericDAO~T~ {
+            <<interface>>
+            +crear(t: T) void
+            +consultar() List~T~
+            +actualizar(t: T) void
+            +eliminar(t: T) void
+        }
+        class OperacionesJugador {
+            +crear(j: Jugador) void
+            +consultar() List~Jugador~
+            +actualizar(j: Jugador) void
+            +eliminar(j: Jugador) void
+        }
+        class OperacionesMarcador {
+            +crear(m: Marcador) void
+            +consultar() List~Marcador~
+            +actualizar(m: Marcador) void
+            +eliminar(m: Marcador) void
+        }
+        class GestorConexion {
+            -usuario: String
+            -clave: String
+            -urlConexion: String
+            -host: String
+            -db: String
+            +GestorConexion(esPostgres: boolean)
+            +obtenerConexion() Connection
+        }
     }
 
     namespace interface {
@@ -87,6 +116,7 @@ classDiagram
         }
     }
 
+    %% Relaciones en datos
     Partida o-- Jugador : agrupa
     Partida *-- Tablero
     Partida *-- Marcador
@@ -94,13 +124,26 @@ classDiagram
     Jugador --> ColorFicha
     Ficha --> ColorFicha
 
+    %% Relaciones en operaciones (lógica)
     GestorPartida --> ValidadorTablero
     GestorPartida --> LogicaIA
     GestorPartida ..> Partida : «use»
     ValidadorTablero ..> Tablero : «use»
     LogicaIA ..> Tablero : «use»
 
+    %% Relaciones en operaciones (base de datos)
+    GestorPartida --> OperacionesJugador
+    GestorPartida --> OperacionesMarcador
+    OperacionesJugador ..|> GenericDAO : implementa
+    OperacionesMarcador ..|> GenericDAO : implementa
+    OperacionesJugador ..> GestorConexion : «use»
+    OperacionesMarcador ..> GestorConexion : «use»
+    OperacionesJugador ..> Jugador : «use»
+    OperacionesMarcador ..> Marcador : «use»
+
+    %% Relaciones en interface
     VentanaJuego --> GestorPartida
     VentanaJuego --> PanelTablero
     VentanaJuego --> PanelMarcador
     PanelMarcador ..> Marcador : «use»
+```
