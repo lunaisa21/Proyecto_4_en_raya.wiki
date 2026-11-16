@@ -10,6 +10,7 @@ classDiagram
             -nombre: String
             -color: ColorFicha
             -esIA: boolean
+            -idJugador: int
         }
         class Partida {
             -tablero: Tablero
